@@ -1,0 +1,126 @@
+@font-face {
+  font-family: Inter;
+  src: url(../fonts/inter.woff2);
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Unbounded;
+  src: url(../fonts/unbounded.woff2);
+  font-weight: 200 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --ink: #0e0b16;
+  --paper: #f5f1e8;
+  --lime: #c8ff3d;
+  --pink: #ff2e7e;
+  --orange: #ff8a00;
+  --purple: #7b2ff7;
+  --line: #ffffff30;
+  --display: Unbounded, system-ui, sans-serif;
+}
+body {
+  color: var(--paper);
+  background: radial-gradient(ellipse at 80% 46%, #42125988, transparent 46%), var(--ink);
+  font:
+    16px/1.55 Inter,
+    system-ui,
+    sans-serif;
+}
+.art {
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  isolation: isolate;
+}
+.record,
+.label,
+.orbit,
+.record:before,
+.record:after {
+  position: absolute;
+  border-radius: 100%;
+}
+.record {
+  inset: 6%;
+  box-shadow:
+    0 0 80px #a0118355,
+    inset 0 0 0 2px #ffffff55;
+  background: conic-gradient(
+    from 15deg,
+    #ffc383,
+    var(--orange),
+    #ff5477,
+    var(--pink),
+    #741cd9,
+    #b88cff,
+    #5124ed,
+    #8a4bff,
+    #ff4498,
+    #ffc383
+  );
+}
+.record:before,
+.record:after {
+  content: '';
+  inset: 1%;
+  background: repeating-radial-gradient(circle, #12032277 0 1px, transparent 1.5px 3px);
+}
+.record:after {
+  inset: 6%;
+  border: 1px solid #ffffff60;
+  outline: 1px solid #ffffff50;
+  outline-offset: -18px;
+  background: none;
+}
+.label {
+  inset: 32%;
+  background: var(--ink);
+  display: grid;
+  place-items: center;
+  box-shadow:
+    0 0 0 7px #180b2a77,
+    0 0 0 9px #fff5;
+}
+.label img {
+  width: 50%;
+  height: auto;
+}
+.orbit {
+  inset: 34% -7%;
+  border: 2px solid var(--paper);
+  transform: rotate(-27deg);
+  clip-path: polygon(0 0, 14% 0, 14% 51%, 86% 51%, 86% 0, 100% 0, 100% 100%, 0 100%);
+}
+.art b {
+  position: absolute;
+  color: var(--lime);
+  font: clamp(50px, 6vw, 110px) / 1 Arial;
+  right: 6%;
+  top: 6%;
+}
+.art b + b {
+  right: auto;
+  top: 71%;
+  left: 8%;
+  font-size: 3rem;
+}
+.art b:last-child {
+  right: auto;
+  color: white;
+  left: 2%;
+  top: 19%;
+  font-size: 2rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .record {
+    animation: float 7s ease-in-out infinite alternate;
+  }
+  @keyframes float {
+    to {
+      transform: translateY(-2%) rotate(9deg);
+    }
+  }
+}
