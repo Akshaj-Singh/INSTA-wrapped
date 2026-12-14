@@ -1,0 +1,248 @@
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: auto;
+  width: min(88%, 1280px);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+header,
+footer,
+strong,
+.actions,
+button,
+#home {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+header,
+footer,
+#home {
+  justify-content: space-between;
+}
+header,
+footer {
+  padding: 24px 0;
+}
+strong {
+  font: 650 clamp(14px, 1.4vw, 22px) var(--display);
+  letter-spacing: -0.04em;
+  gap: 9px;
+}
+main {
+  margin: auto 0;
+  padding: 52px 0;
+}
+.intro {
+  width: 57%;
+}
+.art {
+  width: 41%;
+}
+small {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  font-weight: 750;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+h1,
+h2 {
+  font: 700 clamp(32px, 4.85vw, 71px) / 1.15 var(--display);
+  letter-spacing: -0.055em;
+  margin: 20px 0;
+}
+em {
+  font-style: normal;
+  color: #ffa0cc;
+  background: linear-gradient(105deg, #bf95ff, #ff67aa, #ffae54);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+p {
+  font-size: clamp(16px, 1.35vw, 21px);
+  color: #d0cadb;
+  max-width: 47ch;
+}
+button,
+summary {
+  cursor: pointer;
+  min-height: 46px;
+  font:
+    600 15px Inter,
+    sans-serif;
+}
+button {
+  background: #ffffff07;
+  color: inherit;
+  border-radius: 32px;
+  border: 1px solid var(--line);
+  padding: 0 20px;
+  justify-content: center;
+  gap: 9px;
+}
+button:hover {
+  border-color: var(--lime);
+}
+.primary {
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 750;
+}
+.primary:hover {
+  background: #e2ff93;
+}
+:focus-visible {
+  outline: 3px solid #ffa550;
+  outline-offset: 4px;
+}
+.actions {
+  margin: 32px 0 12px;
+  flex-wrap: wrap;
+}
+.actions button,
+.primary {
+  min-height: 56px;
+  padding: 0 25px;
+}
+.hint,
+footer {
+  font-size: 13px;
+  color: #bdb6cb;
+}
+footer {
+  border-top: 1px solid var(--line);
+}
+footer span:first-child:before {
+  content: '●';
+  color: var(--lime);
+  margin-right: 8px;
+}
+dialog,
+#results,
+#work {
+  width: min(100%, 850px);
+  margin: auto;
+  padding: clamp(18px, 4vw, 50px);
+  background: #1a1428;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+dialog {
+  width: min(92%, 600px);
+}
+dialog::backdrop {
+  background: #090615dd;
+}
+h2 {
+  font-size: clamp(22px, 3vw, 38px);
+  margin-top: 10px;
+}
+li {
+  margin: 12px 0;
+}
+progress,
+details {
+  width: 100%;
+  margin: 16px 0 24px;
+  accent-color: var(--lime);
+}
+summary {
+  padding: 12px 0;
+  color: var(--lime);
+}
+pre {
+  overflow: auto;
+  max-height: 46vh;
+  padding: 15px;
+  background: var(--ink);
+  font-size: 13px;
+}
+#overlay {
+  position: fixed;
+  inset: 10px;
+  background: #170d29f5;
+  border: 3px dashed var(--lime);
+  display: grid;
+  place-items: center;
+  font: 600 24px var(--display);
+  pointer-events: none;
+  text-align: center;
+}
+@media (max-width: 800px) {
+  header,
+  footer {
+    padding: 16px 0;
+  }
+  header button {
+    font-size: 12px;
+    padding: 0 10px;
+  }
+  strong img {
+    width: 27px;
+  }
+  #home,
+  footer {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+  main {
+    padding: 20px 0 32px;
+  }
+  .intro {
+    width: 100%;
+  }
+  .art {
+    order: -1;
+    width: min(52vw, 235px);
+  }
+  h1 {
+    font-size: min(8vw, 48px);
+    margin: 12px 0;
+  }
+  p {
+    margin: 14px auto;
+  }
+  .actions {
+    justify-content: center;
+    margin: 22px 0 12px;
+    gap: 10px;
+  }
+  .actions button {
+    font-size: 14px;
+    padding: 0 14px;
+    min-height: 50px;
+  }
+  footer {
+    font-size: 12px;
+  }
+  .art b + b {
+    font-size: 30px;
+  }
+}
+@media (max-width: 480px) {
+  .actions button {
+    width: 100%;
+  }
+  header {
+    gap: 6px;
+  }
+  strong {
+    font-size: 12px;
+    gap: 4px;
+  }
+  header button {
+    max-width: 125px;
+  }
+}
+
+#startup {border-left: 3px solid var(--lime);padding: 10px 14px;font-size: 15px;background: #21182e;}
+button:disabled {opacity:.65;cursor:default}

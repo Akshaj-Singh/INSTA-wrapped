@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' https://www.googletagmanager.com; frame-src 'self'; worker-src 'self' blob:; style-src 'self'; font-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'"
+    />
+    <title>Midnight Wrapped</title>
+    <link rel="icon" href="moon.svg" />
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/slides.css" />
+    <script defer src="js/start.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong><img src="moon.svg" width="38" height="38" alt="" /><span id="name">Midnight Wrapped</span></strong
+      ><button data-copy="how" disabled id="guide">How do I get my file?</button>
+    </header>
+    <main>
+      <section id="home">
+        <div class="intro">
+          <small data-copy="tag">Your Instagram recap</small>
+          <h1><span data-copy="first">Your year,</span><br /><em data-copy="second">after midnight.</em></h1>
+          <p data-copy="lead">Turn your Instagram export into a story of late nights, favourite people and the words you couldn’t stop saying.</p>
+          <p id="startup" role="status">If the buttons stay disabled, download the HTML file and open it in Chrome or Edge with JavaScript enabled. File previews may block the app.</p>
+          <div class="actions">
+            <button class="primary" disabled id="choose">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M12 16V3m-6 6 6-6 6 6M3 15v6h18v-6" /></svg
+              ><span data-copy="choose">Choose ZIP files</span>
+            </button>
+            <button disabled id="demo" data-copy="demo">Try sample data</button>
+          </div>
+          <input type="file" multiple accept=".zip,application/zip" hidden id="picker" />
+          <div class="hint" data-copy="drop">Or drop your ZIP here. Select all parts together.</div>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="record">
+            <div class="label"><img src="moon.svg" width="70" height="70" alt="" /></div>
+          </div>
+          <div class="orbit"></div>
+          <b>✦</b><b>✦</b><b>✦</b>
+        </div>
+      </section>
+      <section id="work" hidden>
+        <h2 id="status" tabindex="-1" role="status"></h2>
+        <progress></progress><button id="cancel" data-copy="cancel">Cancel</button>
+      </section>
+      <section id="results" hidden>
+        <small id="source"></small>
+        <h2 tabindex="-1" id="heading"></h2>
+        <p id="summary"></p>
+        <p id="notes"></p>
+        <div id="review"></div>
+        <details>
+          <summary data-copy="inspect">Open structure inspector</summary>
+          <p data-copy="mask">Only file patterns, field names and types are shown. Unknown labels are masked. Review before copying. A copied report stays on your clipboard until replaced.</p>
+          <button id="copy" data-copy="copy">Copy structure</button>
+          <pre tabindex="0" id="report"></pre>
+        </details>
+        <button id="clear" class="primary" data-copy="clear">Delete my data from this page</button>
+      </section>
+    </main>
+    <aside id="analytics" hidden><span id="gaStatus">Allow Google Analytics cookies to count visits, story starts and ZIP downloads? Your Instagram data stays on this device.</span><button id="gaAllow">Allow</button><button id="gaDeny">No thanks</button></aside>
+<footer><span data-copy="privacy">Your Instagram file stays on this device. Closing the tab clears your results.</span><span data-copy="legal">Independent project. Not affiliated with Instagram or Meta.</span></footer>
+    <dialog aria-labelledby="helpTitle">
+      <h2 id="helpTitle" data-copy="how">How do I get my file?</h2>
+      <ol></ol>
+      <button class="primary" id="close" data-copy="close">Got it</button>
+    </dialog>
+    <dialog id="player" aria-label="Year in review">
+      <div id="stage">
+        <div id="progress"></div>
+        <div class="nav">
+          <button id="back">Back</button><button id="saveAll">Save all ZIP</button><span role="status" class="sr"></span><button id="pause">Pause</button
+          ><button id="exit">Close</button>
+        </div>
+        <canvas width="1080" height="1920" role="img" id="slide"></canvas>
+        <div id="spoken" class="sr" aria-live="polite"></div>
+        <div class="nav">
+          <button id="save">Save slide</button><button id="extra" hidden></button
+          ><button id="next" class="primary">Next</button>
+        </div>
+        <div id="end" hidden>
+          <button id="again">Replay</button><button id="erase">Delete my data</button>
+        </div>
+        <span id="notice" role="status"></span>
+      </div>
+    </dialog>
+    <div id="overlay" hidden data-copy="release">Drop your ZIP files here</div>
+  </body>
+</html>
